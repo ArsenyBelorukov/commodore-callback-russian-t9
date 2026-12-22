@@ -1,0 +1,48 @@
+name: Build RPM
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate release tag and source
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Use a release tag in the form vMAJOR.MINOR.PATCH.' >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo 'The release tag must point to a commit on main.' >&2
+            exit 1
+          fi
+          echo "RPM_VERSION=${RELEASE_TAG#v}" >> "$GITHUB_ENV"
+      - name: Install RPM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm
+      - name: Build and verify RPM
+        run: |
+          ./build-rpm.sh "$RPM_VERSION"
+          rpm_path="build/rpmbuild/RPMS/noarch/tt9-dictionary-ru-ru-${RPM_VERSION}-1.noarch.rpm"
+          rpm -K "$rpm_path"
+          rpm -qpl "$rpm_path" | grep -Fx /usr/share/keypad/ru-RU.sqlite
+          rpm -qpR "$rpm_path" | grep -Fx tt9-layouts
+      - name: Attach RPM to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          rpm_path="build/rpmbuild/RPMS/noarch/tt9-dictionary-ru-ru-${RPM_VERSION}-1.noarch.rpm"
+          gh release upload "$RELEASE_TAG" "$rpm_path" --repo "$GITHUB_REPOSITORY"
