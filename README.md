@@ -1,4 +1,6 @@
-# Русский T9 для Commodore Callback 8020
+# Russian T9 для Commodore Callback 8020
+
+Russian T9 dictionary for the Commodore Callback 8020 running Sailfish OS. Adds Russian multi-tap and predictive text input on the physical keypad.
 
 После установки пакета на физических кнопках доступны два режима русского ввода. В побуквенном режиме нажимай одну кнопку несколько раз, чтобы выбрать букву. В режиме T9 нажимай кнопку один раз на каждую букву, и телефон предложит слова.
 
