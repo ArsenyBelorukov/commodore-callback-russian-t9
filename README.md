@@ -84,4 +84,8 @@ sqlite3 -readonly build/keypad/ru-RU.sqlite 'PRAGMA integrity_check;'
 
 ## Источники словаря
 
-База генерируется сборщиком [Sailfish TT9](https://github.com/sailfishos/tt9) из русского словаря [Traditional T9](https://github.com/sspanak/tt9). Уведомления об источниках и ссылки на их лицензии включены в RPM как `ruWordlistReadme.txt`.
+База генерируется сборщиком [Sailfish TT9](https://github.com/sailfishos/tt9) из русского словаря [Traditional T9](https://github.com/sspanak/tt9). Уведомления об источниках и тексты лицензий GPL-3.0 и MIT включены в RPM.
+
+## Лицензия
+
+Проект распространяется по лицензии [GPL-3.0](LICENSE), потому что словарь собран из списка слов под GPL-3.0. Остальные источники словаря используют лицензии MIT и CC BY 4.0. Подробности в [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
