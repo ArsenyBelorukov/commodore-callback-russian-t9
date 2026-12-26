@@ -52,6 +52,7 @@ fi
 mkdir -p "$rpm_dir/SOURCES"
 cp "$build_dir/keypad/ru-RU.sqlite" "$rpm_dir/SOURCES/"
 cp "$upstream_dir/tt9/docs/dictionaries/ruWordlistReadme.txt" "$rpm_dir/SOURCES/"
+cp "$repo_dir/LICENSE" "$repo_dir/THIRD-PARTY-NOTICES.txt" "$rpm_dir/SOURCES/"
 
 rpmbuild -bb --define "_topdir $rpm_dir" --define "dictionary_version $version" \
     "$repo_dir/tt9-dictionary-ru-ru.spec"
